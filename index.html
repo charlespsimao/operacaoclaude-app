@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Operação Claude — Plataforma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f1e7;
+        --bg-soft: #efe7d8;
+        --surface: #fffdf8;
+        --surface-2: #f3ecdd;
+        --ink: #29261f;
+        --ink-soft: #57503f;
+        --muted: #7d7462;
+        --line: #e0d5bf;
+        --accent: #d97757;
+        --accent-strong: #bc5636;
+        --accent-soft: #f7e3d9;
+        --accent-ink: #ffffff;
+        --done: #4c7a4f;
+        --code-bg: #2b2925;
+        --code-ink: #f2ecdf;
+        --shadow: 0 10px 30px rgba(64, 48, 28, 0.08);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1d1c19;
+          --bg-soft: #24221e;
+          --surface: #29271f;
+          --surface-2: #23211c;
+          --ink: #f2ecdf;
+          --ink-soft: #d8d0bf;
+          --muted: #a2987f;
+          --line: #403c31;
+          --accent: #e08a6b;
+          --accent-strong: #eda183;
+          --accent-soft: #3d2c23;
+          --accent-ink: #241a13;
+          --done: #8fbc8f;
+          --code-bg: #141311;
+          --code-ink: #f2ecdf;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 0 18px 72px; }
+      h1, h2, h3 { font-family: "Newsreader", Georgia, serif; font-weight: 600; line-height: 1.15; margin: 0; }
+      button { font-family: inherit; cursor: pointer; }
+      a { color: var(--accent-strong); }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 34px 0 8px; }
+      .hero .method { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-strong); margin: 0 0 10px; }
+      .hero h1 { font-size: clamp(34px, 8.5vw, 52px); letter-spacing: -0.01em; }
+      .hero h1 em { font-style: italic; color: var(--accent-strong); }
+      .hero p.lead { margin: 14px 0 0; font-size: 17px; color: var(--ink-soft); max-width: 56ch; }
+      .hero p.lead strong { color: var(--ink); }
+
+      /* ---------- Progress panel ---------- */
+      .panel {
+        margin-top: 26px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        display: flex;
+        gap: 22px;
+        align-items: center;
+      }
+      .ring-box { position: relative; width: 118px; height: 118px; flex: 0 0 auto; }
+      .ring-box svg { transform: rotate(-90deg); display: block; }
+      .ring-track { stroke: var(--bg-soft); }
+      .ring-fill { stroke: var(--accent); transition: stroke-dashoffset 0.6s ease; }
+      .ring-center {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; text-align: center;
+      }
+      .ring-center .pct { font-family: "Newsreader", Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1; }
+      .ring-center .of { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 4px; letter-spacing: 0.04em; }
+      .panel-info { flex: 1 1 auto; min-width: 0; }
+      .panel-info h2 { font-size: 22px; margin-bottom: 6px; }
+      .panel-info p { margin: 0 0 14px; color: var(--ink-soft); font-size: 15px; }
+      .panel-info p .next-name { color: var(--ink); font-weight: 700; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 12px 22px; border-radius: 999px; border: 0;
+        font-size: 15px; font-weight: 800; text-decoration: none;
+        background: var(--accent); color: var(--accent-ink);
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn:hover { background: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .btn:hover { background: var(--accent); filter: brightness(1.08); } }
+      .btn.ghost { background: transparent; color: var(--accent-strong); border: 2px solid var(--accent); }
+      .btn.ghost:hover { background: var(--accent-soft); }
+      @media (max-width: 480px) {
+        .panel { flex-direction: column; text-align: center; }
+        .panel-info .btn { width: 100%; }
+      }
+
+      /* ---------- Section nav ---------- */
+      .chips {
+        position: sticky; top: 0; z-index: 20;
+        display: flex; flex-wrap: wrap; gap: 8px;
+        padding: 14px 0 10px; margin-top: 18px;
+        background: var(--bg);
+      }
+      .chips a {
+        display: inline-flex; align-items: center; min-height: 40px;
+        padding: 8px 16px; border-radius: 999px;
+        background: var(--surface); border: 1px solid var(--line);
+        color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none;
+      }
+      .chips a:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 48px; scroll-margin-top: 76px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+      .sec-head .num { font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: 20px; color: var(--accent-strong); }
+      .sec-head h2 { font-size: clamp(26px, 6vw, 34px); }
+      .sec-sub { color: var(--ink-soft); margin: 0 0 22px; max-width: 60ch; }
+
+      /* ---------- Route / modules ---------- */
+      .route { position: relative; }
+      .module {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        margin-bottom: 16px;
+        overflow: hidden;
+      }
+      .module-head {
+        width: 100%; display: flex; align-items: center; gap: 16px;
+        background: none; border: 0; text-align: left;
+        padding: 18px 20px; min-height: 64px; color: var(--ink);
+      }
+      .station {
+        flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Newsreader", Georgia, serif; font-size: 21px; font-weight: 600;
+        background: var(--surface-2); border: 2px solid var(--line); color: var(--ink-soft);
+      }
+      .module.done .station { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .module-head .mh-text { flex: 1 1 auto; min-width: 0; }
+      .module-head .mh-name { font-family: "Newsreader", Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.2; }
+      .module-head .mh-promise { font-size: 14px; color: var(--muted); margin-top: 2px; }
+      .module-head .mh-meta { flex: 0 0 auto; text-align: right; }
+      .module-head .mh-count { font-size: 13px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+      .module-head .chev { display: block; color: var(--muted); font-size: 18px; margin-top: 2px; transition: transform 0.2s ease; }
+      .module.open .module-head .chev { transform: rotate(180deg); }
+      .module-bar { height: 5px; background: var(--bg-soft); }
+      .module-bar > div { height: 100%; background: var(--accent); width: 0%; transition: width 0.4s ease; }
+      .module-body { display: none; padding: 6px 20px 20px; }
+      .module.open .module-body { display: block; }
+      .module-desc { color: var(--ink-soft); font-size: 15px; margin: 10px 0 4px; }
+
+      .stage { border-top: 1px solid var(--line); padding: 18px 0 6px; }
+      .stage:first-of-type { border-top: 0; }
+      .stage-head { display: flex; align-items: flex-start; gap: 12px; }
+      .stage-num {
+        flex: 0 0 auto; margin-top: 2px;
+        font-size: 12px; font-weight: 800; letter-spacing: 0.05em;
+        background: var(--accent-soft); color: var(--accent-strong);
+        border-radius: 8px; padding: 4px 8px;
+      }
+      .stage-title { font-size: 17px; font-weight: 800; line-height: 1.3; flex: 1 1 auto; }
+      .stage-done-badge {
+        flex: 0 0 auto; display: none; align-items: center; gap: 5px;
+        font-size: 12px; font-weight: 800; color: var(--done);
+      }
+      .stage.done .stage-done-badge { display: inline-flex; }
+      .stage-done-badge svg { width: 15px; height: 15px; }
+      .stage-detail { color: var(--ink-soft); font-size: 15px; margin: 10px 0 14px; }
+      .stage.flash { animation: flash 1.6s ease; border-radius: 12px; }
+      @keyframes flash { 0%, 60% { background: var(--accent-soft); } 100% { background: transparent; } }
+
+      .check-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+      .check-list label {
+        display: flex; align-items: flex-start; gap: 12px;
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 12px; padding: 12px 14px; cursor: pointer;
+        font-size: 15px; min-height: 48px;
+      }
+      .check-list input[type="checkbox"] {
+        appearance: none; -webkit-appearance: none;
+        flex: 0 0 auto; width: 25px; height: 25px; margin: 0;
+        border: 2px solid var(--muted); border-radius: 8px;
+        background: var(--surface); position: relative; cursor: pointer;
+      }
+      .check-list input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+      .check-list input[type="checkbox"]:checked::after {
+        content: ""; position: absolute; left: 8px; top: 4px;
+        width: 6px; height: 11px;
+        border: solid var(--accent-ink); border-width: 0 3px 3px 0;
+        transform: rotate(45deg);
+      }
+      .check-list input[type="checkbox"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .check-list label.checked span { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+      /* ---------- Library ---------- */
+      .lib-group-title { font-size: 19px; margin: 26px 0 6px; }
+      .lib-group-sub { color: var(--ink-soft); font-size: 15px; margin: 0 0 14px; }
+      .lib-item {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; margin-bottom: 10px; overflow: hidden;
+      }
+      .lib-head {
+        width: 100%; display: flex; align-items: center; gap: 12px;
+        background: none; border: 0; text-align: left; color: var(--ink);
+        padding: 15px 18px; min-height: 56px;
+      }
+      .lib-head .lib-idx {
+        flex: 0 0 auto; font-family: "Newsreader", Georgia, serif; font-style: italic;
+        font-size: 17px; color: var(--accent-strong); width: 26px;
+      }
+      .lib-head .lib-name { flex: 1 1 auto; font-size: 16px; font-weight: 800; line-height: 1.3; }
+      .lib-head .chev { color: var(--muted); font-size: 17px; transition: transform 0.2s ease; }
+      .lib-item.open .lib-head .chev { transform: rotate(180deg); }
+      .lib-body { display: none; padding: 0 18px 18px; }
+      .lib-item.open .lib-body { display: block; }
+      .lib-uso { color: var(--ink-soft); font-size: 15px; margin: 0 0 12px; }
+      .lib-uso strong { color: var(--ink); }
+      .lib-text {
+        background: var(--code-bg); color: var(--code-ink);
+        border-radius: 12px; padding: 16px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px; line-height: 1.6;
+        white-space: pre-wrap; word-break: break-word;
+        margin: 0 0 12px; max-height: 420px; overflow-y: auto;
+      }
+      .copy-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 44px; padding: 10px 18px; border-radius: 999px;
+        background: var(--surface-2); border: 1px solid var(--line);
+        color: var(--ink); font-size: 14px; font-weight: 800;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
+      .copy-btn.copied { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+      /* ---------- News ---------- */
+      .news-card {
+        background: var(--ink); color: var(--bg);
+        border-radius: 20px; padding: 26px 24px;
+      }
+      @media (prefers-color-scheme: dark) { .news-card { background: var(--surface); color: var(--ink); border: 1px solid var(--line); } }
+      .news-card .news-tag { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+      .news-card h3 { font-size: 24px; margin-bottom: 10px; }
+      .news-card p { margin: 0; font-size: 15.5px; opacity: 0.88; max-width: 58ch; }
+
+      /* ---------- Plans ---------- */
+      .plans { display: grid; gap: 16px; }
+      @media (min-width: 640px) { .plans { grid-template-columns: 1fr 1fr; } }
+      .plan {
+        position: relative; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 20px; padding: 26px 24px;
+        display: flex; flex-direction: column;
+      }
+      .plan.popular { border: 2px solid var(--accent); box-shadow: var(--shadow); }
+      .plan .pop-badge {
+        position: absolute; top: -13px; left: 24px;
+        background: var(--accent); color: var(--accent-ink);
+        font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+        padding: 5px 12px; border-radius: 999px;
+      }
+      .plan h3 { font-size: 21px; margin-bottom: 4px; }
+      .plan .price { display: flex; align-items: baseline; gap: 6px; margin: 10px 0 2px; }
+      .plan .price .value { font-family: "Newsreader", Georgia, serif; font-size: 42px; font-weight: 600; line-height: 1; }
+      .plan .price .per { color: var(--muted); font-weight: 700; font-size: 15px; }
+      .plan .price-note { color: var(--ink-soft); font-size: 14px; margin: 0 0 16px; }
+      .plan ul { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 9px; font-size: 15px; color: var(--ink-soft); }
+      .plan ul li { display: flex; gap: 9px; align-items: flex-start; }
+      .plan ul li svg { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 3px; color: var(--accent-strong); }
+      .plan .btn { margin-top: auto; width: 100%; }
+      .plans-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 13.5px; }
+      footer p { margin: 0 0 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <p class="method">Método Roadmap Claude</p>
+        <h1>Claude na prática, <em>um passo por dia</em>.</h1>
+        <p class="lead">Para quem usa o computador para trabalhar: <strong>seis passos guiados</strong> até o Claude fazer o trabalho por você — sem saber programar. Marque cada item do checklist ao concluir; seu progresso fica salvo neste navegador.</p>
+      </header>
+
+      <div class="panel" id="progresso">
+        <div class="ring-box" role="img" aria-label="Anel de progresso do Roadmap">
+          <svg width="118" height="118" viewBox="0 0 118 118" aria-hidden="true">
+            <circle class="ring-track" cx="59" cy="59" r="50" fill="none" stroke-width="10" />
+            <circle class="ring-fill" id="ringFill" cx="59" cy="59" r="50" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+          </svg>
+          <div class="ring-center">
+            <span class="pct" id="ringPct">0%</span>
+            <span class="of">do Roadmap</span>
+          </div>
+        </div>
+        <div class="panel-info">
+          <h2 id="panelTitle">Comece pelo Passo 1</h2>
+          <p id="panelText">Você ainda não concluiu nenhuma etapa.</p>
+          <button class="btn" id="continueBtn" type="button">Continuar de onde parei</button>
+        </div>
+      </div>
+
+      <nav class="chips" aria-label="Seções da plataforma">
+        <a href="#rota">A rota</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#novidade">Novidade do mês</a>
+        <a href="#planos">Planos</a>
+      </nav>
+
+      <section id="rota">
+        <div class="sec-head"><span class="num">01</span><h2>A rota</h2></div>
+        <p class="sec-sub">Seis estações, na ordem. Cada passo tem 5 etapas guiadas com checklist — conclua uma etapa por dia e, em cerca de um mês, o Claude trabalha por você.</p>
+        <div class="route" id="route"></div>
+      </section>
+
+      <section id="biblioteca">
+        <div class="sec-head"><span class="num">02</span><h2>Biblioteca</h2></div>
+        <p class="sec-sub">Material de consulta incluído na assinatura: copie, cole no Claude e adapte os trechos entre [colchetes] ao seu caso.</p>
+        <h3 class="lib-group-title">10 prompts prontos</h3>
+        <p class="lib-group-sub">Copiar e colar. Cada um resolve uma tarefa comum do dia a dia de trabalho.</p>
+        <div id="promptList"></div>
+        <h3 class="lib-group-title">10 modelos de skills</h3>
+        <p class="lib-group-sub">Cada modelo tem quando usar, passos e regras — pronto para instalar no Claude, como você aprende no Passo 4.</p>
+        <div id="skillList"></div>
+      </section>
+
+      <section id="novidade">
+        <div class="sec-head"><span class="num">03</span><h2>Novidade do mês</h2></div>
+        <p class="sec-sub">A assinatura inclui conteúdo novo todo mês: modelos, skills e fluxos novos entram na biblioteca.</p>
+        <div class="news-card">
+          <p class="news-tag">Este mês</p>
+          <h3>A plataforma está no ar: o Roadmap completo</h3>
+          <p>Os 6 passos do Método Roadmap Claude já estão disponíveis, com a biblioteca de prompts e os 10 modelos de skills inclusos na assinatura. Todo mês entram modelos, skills e fluxos novos — o próximo lote já está em produção.</p>
+        </div>
+      </section>
+
+      <section id="planos">
+        <div class="sec-head"><span class="num">04</span><h2>Planos</h2></div>
+        <p class="sec-sub">Acesso completo à plataforma, à biblioteca e ao conteúdo novo de cada mês. Sem fidelidade: cancele quando quiser.</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>Mensal</h3>
+            <div class="price"><span class="value">R$ 49,90</span><span class="per">/mês</span></div>
+            <p class="price-note">Cobrado mês a mês, sem compromisso.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Os 6 passos do Método Roadmap Claude</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Biblioteca com 10 prompts e 10 modelos de skills</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Conteúdo novo todo mês</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Sem fidelidade — cancele quando quiser</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Garantia incondicional de 7 dias</li>
+            </ul>
+            <a class="btn ghost" href="https://pay.hotmart.com/E108814145P?off=i15n461z" target="_blank" rel="noopener">Assinar o Mensal</a>
+          </div>
+          <div class="plan popular">
+            <span class="pop-badge">Mais popular</span>
+            <h3>Trimestral</h3>
+            <div class="price"><span class="value">R$ 39,90</span><span class="per">/mês</span></div>
+            <p class="price-note">R$ 119,70 a cada 3 meses — você economiza R$ 30,00 por trimestre em relação ao mensal.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Tudo do plano Mensal</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Menor preço por mês: R$ 39,90</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Sem fidelidade — cancele quando quiser</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Garantia incondicional de 7 dias</li>
+            </ul>
+            <a class="btn" href="https://pay.hotmart.com/E108814145P?off=lad3yweb" target="_blank" rel="noopener">Assinar o Trimestral</a>
+          </div>
+        </div>
+        <p class="plans-note">Pagamento processado pela Hotmart: cartão, Pix ou boleto. A garantia de 7 dias vale para os dois planos.</p>
+      </section>
+
+      <footer>
+        <p><strong>Operação Claude</strong> — Claude na prática, um passo por dia. Método Roadmap Claude: Base, Prompt, Delegar, Skills, Conectar, Agentes.</p>
+        <p>Seu progresso é salvo apenas neste navegador, neste aparelho.</p>
+      </footer>
+    </div>
+
+    <script>
+      "use strict";
+
+      var MODULES = [
+        {
+          name: "Base",
+          promise: "Instale e configure o Claude do zero",
+          desc: "Claude Desktop instalado e configurado, sem travar em nenhuma etapa técnica. No fim deste passo, o Claude está aberto no seu computador, na sua conta, pronto para a primeira tarefa de verdade.",
+          stages: [
+            { title: "Baixar e instalar o Claude Desktop",
+              detail: "Baixe o aplicativo oficial do Claude para o seu sistema (Windows ou Mac) e instale como qualquer outro programa. Use sempre a página oficial de download do Claude — nada de instaladores de terceiros.",
+              checks: ["Baixei o Claude Desktop da página oficial", "Instalei e abri o aplicativo pela primeira vez"] },
+            { title: "Entrar com a sua conta e escolher o plano",
+              detail: "Entre com o seu e-mail e confirme o código de acesso. Para usar o Claude no trabalho de verdade — arquivos, tarefas longas e conexões — você precisa de um plano pago; o gratuito serve só para conhecer o chat.",
+              checks: ["Entrei na minha conta dentro do aplicativo", "Conferi qual plano a minha conta está usando"] },
+            { title: "Ajustar as configurações essenciais",
+              detail: "Deixe o aplicativo pronto para o dia a dia: idioma das respostas em português, abertura junto com o computador e notificações ligadas. São dois minutos que evitam atrito em todas as tarefas seguintes.",
+              checks: ["Defini português como idioma das respostas", "Ativei a abertura automática com o computador", "Revisei as notificações"] },
+            { title: "Dar acesso à sua pasta de trabalho",
+              detail: "O Claude Desktop trabalha sobre as pastas que você libera. Escolha a pasta onde ficam os seus documentos de trabalho e libere o acesso a ela — é isso que permite a ele ler, organizar e criar arquivos de verdade, em vez de só conversar.",
+              checks: ["Escolhi a pasta principal do meu trabalho", "Liberei o acesso do Claude a essa pasta", "Pedi para ele listar os arquivos dela como teste"] },
+            { title: "Primeira tarefa real: organizar uma pasta",
+              detail: "Feche o passo com algo funcionando: peça ao Claude para listar os arquivos da sua pasta, agrupar por tipo e sugerir uma organização. Revise a sugestão e só então peça para ele executar. Você acabou de sair do zero.",
+              checks: ["Pedi a lista de arquivos agrupada por tipo", "Revisei a sugestão de organização antes de aprovar", "Executei a organização com a minha aprovação"] }
+          ]
+        },
+        {
+          name: "Prompt",
+          promise: "Peça do jeito certo",
+          desc: "Escreva pedidos que devolvem resultado usável, não respostas genéricas. A diferença entre uma resposta fraca e um trabalho pronto quase nunca é o Claude — é o pedido.",
+          stages: [
+            { title: "A anatomia de um pedido que funciona",
+              detail: "Um pedido completo tem quatro partes: contexto (o que está acontecendo), tarefa (o que você quer), formato (como quer receber) e limites (o que evitar). Sem contexto, o Claude adivinha — e adivinha genérico.",
+              checks: ["Reescrevi um pedido antigo meu com as 4 partes", "Comparei o resultado com o pedido original"] },
+            { title: "Contexto: mostre o material, não descreva",
+              detail: "Em vez de descrever um documento, cole o documento. Em vez de explicar a planilha, anexe a planilha. O Claude trabalha muito melhor sobre o material real do que sobre a sua descrição dele.",
+              checks: ["Fiz um pedido colando o material completo", "Fiz um pedido anexando um arquivo da minha pasta"] },
+            { title: "Formato de saída: peça pronto para usar",
+              detail: "Diga exatamente como quer receber: tabela, lista, texto pronto para enviar, planilha. Quem não pede formato recebe um ensaio; quem pede recebe algo que entra direto no trabalho.",
+              checks: ["Pedi uma resposta em tabela e usei a tabela", "Pedi um texto pronto para enviar, sem edição"] },
+            { title: "Iterar: corrija em vez de recomeçar",
+              detail: "Resposta quase certa não é resposta errada. Diga o que mudar — tom, tamanho, foco — e peça a nova versão. Três rodadas curtas de correção valem mais que dez pedidos novos do zero.",
+              checks: ["Corrigi uma resposta em vez de refazer o pedido", "Cheguei a um resultado usável em até 3 rodadas"] },
+            { title: "Montar a sua biblioteca pessoal de pedidos",
+              detail: "Todo pedido que funcionou vira modelo. Guarde os seus melhores pedidos num documento só, com espaços para trocar nomes, datas e valores. É o embrião das suas skills, no passo 4.",
+              checks: ["Criei o meu documento de pedidos-modelo", "Guardei pelo menos 3 pedidos que funcionaram"] }
+          ]
+        },
+        {
+          name: "Delegar",
+          promise: "Entregue tarefas completas",
+          desc: "Você pede na conversa e ele executa: acessa pastas, organiza arquivos e entrega pronto. Delegar é parar de pedir respostas e passar a entregar tarefas inteiras — com começo, meio e critério de pronto.",
+          stages: [
+            { title: "A diferença entre perguntar e delegar",
+              detail: "Perguntar devolve texto. Delegar devolve trabalho feito: o arquivo criado, a pasta organizada, a planilha preenchida. A virada é descrever o resultado final e deixar o Claude escolher os passos do meio.",
+              checks: ["Transformei uma pergunta minha em uma tarefa delegada", "Recebi um arquivo pronto, não só um texto"] },
+            { title: "Briefing de tarefa: objetivo, material e critério",
+              detail: "Toda delegação boa tem três linhas: o objetivo (para que serve), o material (onde está o que ele precisa) e o critério de pronto (como você vai saber que terminou). Sem critério, a tarefa nunca acaba.",
+              checks: ["Escrevi um briefing com objetivo, material e critério", "Usei esse briefing numa tarefa real do meu trabalho"] },
+            { title: "Revisar antes de executar: o ponto de aprovação",
+              detail: "Para qualquer coisa que altera arquivos, peça primeiro o plano: 'me mostre o que você vai fazer antes de fazer'. Você aprova o plano, ele executa. É o mesmo cuidado que você teria com um assistente novo.",
+              checks: ["Pedi o plano antes da execução numa tarefa", "Aprovei (ou ajustei) o plano antes de ele agir"] },
+            { title: "Delegar em etapas: tarefas de vários passos",
+              detail: "Tarefas grandes se delegam em etapas com entrega parcial: primeiro o levantamento, depois a análise, depois o documento final. Cada etapa aprovada vira a base da próxima — e o erro aparece cedo, quando é barato corrigir.",
+              checks: ["Dividi uma tarefa grande em pelo menos 3 etapas", "Aprovei cada etapa antes de seguir para a próxima"] },
+            { title: "Modelos de tarefas para repetir toda semana",
+              detail: "As tarefas que você delega toda semana — relatório, resumo, organização — merecem um modelo escrito uma única vez. Guarde o briefing pronto e só troque os dados da semana.",
+              checks: ["Criei o modelo de uma tarefa semanal minha", "Rodei o modelo uma segunda vez com dados novos"] }
+          ]
+        },
+        {
+          name: "Skills",
+          promise: "Crie as suas skills",
+          desc: "Monte um repertório de habilidades próprias e reuse em qualquer tarefa. Uma skill é um procedimento seu, escrito uma vez, que o Claude executa igual toda vez — o seu jeito de trabalhar, virando instrução permanente.",
+          stages: [
+            { title: "O que é uma skill (e o que não é)",
+              detail: "Skill não é um prompt longo: é um procedimento com passos, regras e formato de entrega, salvo como arquivo que o Claude carrega quando a tarefa pede. Prompt você digita toda vez; skill você instala uma vez.",
+              checks: ["Sei explicar a diferença entre prompt e skill", "Escolhi um procedimento meu que se repete toda semana"] },
+            { title: "Escrever a sua primeira skill",
+              detail: "Pegue o procedimento escolhido e escreva: quando usar, os passos em ordem, as regras que não podem quebrar e como o resultado deve sair. Escreva como você explicaria para um funcionário novo e cuidadoso.",
+              checks: ["Escrevi quando usar, passos, regras e formato de saída", "Revisei o texto como se fosse para outra pessoa executar"] },
+            { title: "Instalar e testar a skill",
+              detail: "Salve a skill na pasta de skills do Claude e peça uma tarefa que a usa. Teste com um caso real e um caso difícil: a skill boa aguenta os dois sem você precisar intervir no meio.",
+              checks: ["Instalei a skill na pasta certa", "Testei com um caso real do meu trabalho", "Testei com um caso difícil ou incompleto"] },
+            { title: "Ajustar a skill com o que o teste mostrou",
+              detail: "Toda skill nasce imperfeita. O que ele errou vira regra nova; o que faltou vira passo novo. Duas ou três rodadas de ajuste e a skill fica melhor que a sua explicação original — porque foi testada.",
+              checks: ["Anotei o que a skill errou ou deixou faltando", "Atualizei a skill com as correções", "Rodei de novo e confirmei a melhora"] },
+            { title: "Montar o seu repertório: 3 skills trabalhando",
+              detail: "Com o processo dominado, replique: escolha os dois procedimentos seguintes que mais se repetem na sua semana e transforme em skills. Três skills boas valem mais que trinta guardadas sem uso.",
+              checks: ["Tenho 3 skills instaladas e testadas", "Uso pelo menos uma delas toda semana"] }
+          ]
+        },
+        {
+          name: "Conectar",
+          promise: "Ligue suas ferramentas",
+          desc: "Gmail, Drive, agenda e mais, dentro do Claude — sem sair da conversa. Quando o Claude enxerga as suas ferramentas, ele para de trabalhar só com o que você cola e passa a trabalhar com a sua operação inteira.",
+          stages: [
+            { title: "Como funcionam as conexões (MCP, sem mistério)",
+              detail: "As conexões usam um padrão chamado MCP: é a 'tomada' que liga o Claude a outras ferramentas. Você não programa nada — só autoriza o acesso, como quando entra num aplicativo com a sua conta do Google.",
+              checks: ["Entendi o que uma conexão faz e o que ela acessa", "Sei onde ver e revogar as minhas conexões"] },
+            { title: "Conectar o Gmail",
+              detail: "Autorize o Claude a ler a sua caixa de entrada. A partir daí: 'resuma os e-mails de hoje', 'ache a proposta que o cliente mandou na semana passada' e 'rascunhe a resposta' viram pedidos normais de conversa.",
+              checks: ["Conectei o Gmail ao Claude", "Pedi um resumo dos e-mails recentes", "Pedi para achar um e-mail específico antigo"] },
+            { title: "Conectar o Google Drive",
+              detail: "Com o Drive conectado, o Claude encontra documentos pelo conteúdo, não pelo nome do arquivo. Peça 'o contrato que fala da cláusula de renovação' e ele acha — sem você lembrar onde salvou.",
+              checks: ["Conectei o Google Drive ao Claude", "Achei um documento pelo conteúdo, não pelo nome"] },
+            { title: "Conectar a agenda",
+              detail: "Agenda conectada significa briefing automático: 'o que eu tenho amanhã e o que preciso preparar?' O Claude cruza os compromissos com os e-mails e documentos ligados a cada um.",
+              checks: ["Conectei a minha agenda ao Claude", "Pedi o briefing do dia seguinte"] },
+            { title: "Primeiro fluxo cruzado: e-mail + agenda + documento",
+              detail: "Feche o passo juntando tudo: peça a preparação completa de uma reunião real — resumo dos e-mails com a pessoa, os documentos relevantes do Drive e os pontos para decidir. Esse é o trabalho que antes levava meia hora de caça manual.",
+              checks: ["Pedi a preparação de uma reunião real", "Recebi e-mail, documentos e pontos num só lugar"] }
+          ]
+        },
+        {
+          name: "Agentes",
+          promise: "Automatize a rotina",
+          desc: "Seus próprios agentes e automações rodando com o Claude Code, mesmo sem programar. Um agente é uma skill com iniciativa: recebe um objetivo, executa vários passos sozinho e volta com o resultado.",
+          stages: [
+            { title: "O que é um agente (e quando vale a pena)",
+              detail: "Agente vale a pena quando a tarefa tem vários passos, se repete e tem critério claro de pronto — triagem de e-mails, relatórios periódicos, organização de arquivos. Tarefa de um passo só continua sendo delegação, e está tudo bem.",
+              checks: ["Listei 3 tarefas minhas candidatas a virar agente", "Escolhi a primeira pelo critério: repete + tem vários passos"] },
+            { title: "Conhecer o Claude Code sem escrever código",
+              detail: "O Claude Code é o ambiente onde os agentes rodam: você descreve o que quer em português, ele monta e executa. Neste passo você só abre, reconhece a tela e roda um comando de exemplo — sem escrever nenhuma linha.",
+              checks: ["Abri o Claude Code pela primeira vez", "Rodei um exemplo guiado até o fim"] },
+            { title: "Montar o seu primeiro agente a partir de uma skill",
+              detail: "A base do agente é a skill do passo 4: o mesmo procedimento, agora com permissão para executar os passos em sequência e só te chamar nas decisões. Você define onde ele pode agir sozinho e onde deve parar e perguntar.",
+              checks: ["Escolhi a skill que vira o primeiro agente", "Defini o que ele faz sozinho e onde ele para e pergunta"] },
+            { title: "Rodar supervisionado e aprovar o resultado",
+              detail: "As primeiras rodadas são supervisionadas: você acompanha o que ele fez, confere o resultado contra o critério de pronto e corrige o procedimento. Agente bom é agente que passou por revisão — igual a gente.",
+              checks: ["Rodei o agente numa tarefa real, supervisionando", "Conferi o resultado contra o critério de pronto", "Ajustei o procedimento com o que observei"] },
+            { title: "Colocar o agente na rotina",
+              detail: "Com o agente confiável, defina o ritmo: quando ele roda, sobre o quê, e como o resultado chega até você. Comece com uma vez por semana e aumente quando confiar. Você fechou o Roadmap: da instalação ao agente rodando.",
+              checks: ["Defini quando o agente roda e como recebo o resultado", "Completei a primeira rodada na rotina real"] }
+          ]
+        }
+      ];
+
+      var PROMPTS = [
+        { name: "Resumir uma troca de e-mails",
+          uso: "Cole a conversa inteira e receba o essencial em 5 linhas.",
+          text: "Leia a troca de e-mails abaixo e me devolva: 1) o assunto em uma frase; 2) o que cada pessoa pediu ou decidiu; 3) o que está pendente e de quem; 4) a data limite, se houver. Sem rodeios e sem repetir o texto original.\n\n[cole a conversa aqui]" },
+        { name: "Rascunhar resposta de e-mail",
+          uso: "Para responder com o seu tom, sem começar do zero.",
+          text: "Escreva um rascunho de resposta para o e-mail abaixo. Tom: direto e cordial, como eu escrevo. A resposta deve [diga o que você quer dizer: aceitar / recusar / pedir mais prazo / pedir um dado]. Máximo de 6 linhas, pronto para enviar depois da minha revisão.\n\n[cole o e-mail aqui]" },
+        { name: "Preparar uma reunião",
+          uso: "Briefing completo antes de entrar na sala (ou na chamada).",
+          text: "Vou ter uma reunião sobre [tema] com [pessoas]. Com base no material abaixo, monte meu briefing: objetivo da reunião, o que já foi decidido antes, pontos em aberto, riscos e as 3 perguntas que eu não posso esquecer de fazer.\n\n[cole e-mails, atas ou documentos aqui]" },
+        { name: "Transformar anotações em ata",
+          uso: "Das suas anotações soltas para uma ata que dá para enviar.",
+          text: "Transforme as anotações abaixo em uma ata de reunião: participantes, decisões tomadas (uma por linha), tarefas com responsável e prazo, e pontos adiados. Se algum prazo ou responsável não estiver nas anotações, marque como [a definir] — não invente.\n\n[cole as anotações aqui]" },
+        { name: "Analisar uma planilha",
+          uso: "Cole os dados ou anexe o arquivo e peça a leitura que importa.",
+          text: "Analise os dados abaixo e me diga: 1) os 3 padrões mais importantes; 2) qualquer valor fora do esperado e onde ele está; 3) o total e a média dos principais indicadores; 4) o que você investigaria em seguida e por quê. Apresente os números em uma tabela." },
+        { name: "Relatório a partir de dados brutos",
+          uso: "Do material bruto para o relatório pronto para apresentar.",
+          text: "Com o material abaixo, escreva um relatório de [período/tema] com esta estrutura: resumo executivo (3 linhas), resultados principais em tabela, o que melhorou, o que piorou, e próximos passos recomendados. Linguagem clara, sem jargão, pronto para enviar à diretoria." },
+        { name: "Explicar um documento difícil",
+          uso: "Contratos, relatórios técnicos e textos jurídicos, em português claro.",
+          text: "Explique o documento abaixo como se eu não conhecesse o assunto: 1) do que se trata, em 2 linhas; 2) os pontos que me afetam na prática; 3) datas, valores e obrigações exatas; 4) o que merece atenção ou uma segunda opinião. Não resuma por cima: cite os trechos importantes." },
+        { name: "Estrutura de apresentação",
+          uso: "Do tema à sequência de slides pronta para montar.",
+          text: "Monte a estrutura de uma apresentação sobre [tema] para [público], com no máximo 10 slides. Para cada slide: título, a ideia central em uma frase e os 3 pontos de apoio. A apresentação precisa convencer o público de [objetivo]. Comece com o problema, não com a solução." },
+        { name: "Revisar um texto seu",
+          uso: "Correção e clareza sem mudar a sua voz.",
+          text: "Revise o texto abaixo: corrija erros, corte o que é redundante e deixe as frases mais diretas — sem mudar o meu tom nem o significado. No fim, liste em 3 itens o que você mudou e por quê.\n\n[cole o texto aqui]" },
+        { name: "Planejar a semana de trabalho",
+          uso: "Domingo à noite ou segunda de manhã, em 5 minutos.",
+          text: "Com a minha lista de tarefas e compromissos abaixo, monte meu plano da semana: o que é urgente, o que é importante mas pode esperar, e o que eu deveria delegar ou eliminar. Sugira blocos de tempo por dia e aponte onde estou sobrecarregado.\n\n[cole tarefas e agenda aqui]" }
+      ];
+
+      var SKILLS = [
+        { name: "Seu assistente pessoal",
+          uso: "Um agente que organiza sua agenda, resume e-mails e lembra do que importa.",
+          text: "# Assistente pessoal\n\n## Quando usar\nNo começo do dia, ou quando eu pedir 'meu briefing'.\n\n## Passos\n1. Leia os compromissos de hoje e de amanhã na agenda.\n2. Resuma os e-mails não lidos marcando o que pede ação minha.\n3. Cruze os dois: para cada reunião, junte os e-mails e documentos ligados a ela.\n4. Entregue o briefing nesta ordem: compromissos, pendências urgentes, preparações.\n\n## Regras\n- Nunca envie e-mail nem altere a agenda sem a minha aprovação.\n- Se algo estiver ambíguo, liste como dúvida no fim do briefing." },
+        { name: "Currículo sob medida",
+          uso: "Transforma a sua experiência em um currículo profissional para cada vaga.",
+          text: "# Currículo sob medida\n\n## Quando usar\nQuando eu passar a descrição de uma vaga e o meu currículo atual.\n\n## Passos\n1. Extraia da vaga as competências e palavras-chave exigidas.\n2. Reescreva o meu resumo profissional destacando a experiência que combina com a vaga.\n3. Reordene as experiências da mais relevante para a vaga até a menos.\n4. Gere o currículo completo em formato limpo, pronto para virar PDF.\n\n## Regras\n- Nunca invente experiência, cargo ou formação que não esteja no meu currículo.\n- Mantenha datas e nomes de empresas exatamente como estão." },
+        { name: "Plano de aula completo",
+          uso: "Gera planos de aula a partir do tema e da série, organizados em etapas claras.",
+          text: "# Plano de aula\n\n## Quando usar\nQuando eu informar tema, série e duração da aula.\n\n## Passos\n1. Defina o objetivo de aprendizagem em uma frase.\n2. Monte a sequência: abertura (gancho), desenvolvimento, atividade prática e fechamento, com o tempo de cada etapa.\n3. Liste os materiais necessários.\n4. Feche com 3 perguntas de verificação de aprendizagem.\n\n## Regras\n- Linguagem adequada à série informada.\n- A atividade prática deve caber no tempo restante da aula." },
+        { name: "Avaliador de currículo",
+          uso: "Avalia currículos por critério, com notas justificadas e relatório pronto.",
+          text: "# Avaliador de currículo\n\n## Quando usar\nQuando eu passar os critérios da vaga e um ou mais currículos.\n\n## Passos\n1. Para cada critério, dê uma nota de 0 a 10 com a justificativa citando o trecho do currículo.\n2. Some a nota final e ordene os candidatos.\n3. Entregue um relatório por candidato: pontos fortes, lacunas e recomendação (avançar / reserva / não avançar).\n\n## Regras\n- Avalie só o que está escrito no currículo — nada de suposições sobre a pessoa.\n- Se um critério não tiver evidência no currículo, nota mínima e justificativa 'sem evidência'." },
+        { name: "Roteiro de entrevista",
+          uso: "Monta roteiros de entrevista por competência, com perguntas e avaliação.",
+          text: "# Roteiro de entrevista\n\n## Quando usar\nQuando eu informar o cargo e as competências a avaliar.\n\n## Passos\n1. Para cada competência, crie 2 perguntas comportamentais ('me conte uma vez em que…').\n2. Para cada pergunta, descreva o que uma resposta forte contém e o que é sinal de alerta.\n3. Monte a folha de avaliação: competência, nota de 1 a 5 e espaço para a evidência citada.\n\n## Regras\n- Nada de perguntas sobre vida pessoal, família, religião ou saúde.\n- Perguntas iguais para todos os candidatos do mesmo cargo." },
+        { name: "Lista de compras inteligente",
+          uso: "Converte um plano em lista de compras organizada por categoria.",
+          text: "# Lista de compras\n\n## Quando usar\nQuando eu passar um cardápio, uma receita ou uma lista solta de itens.\n\n## Passos\n1. Extraia todos os ingredientes e itens com quantidades.\n2. Some itens repetidos e padronize as unidades.\n3. Organize por categoria de mercado: hortifrúti, carnes, laticínios, mercearia, limpeza.\n4. Entregue a lista em formato de checklist, pronta para marcar no celular.\n\n## Regras\n- Se a quantidade não estiver clara, estime para [nº de pessoas] pessoas e avise que estimou." },
+        { name: "Slides prontos",
+          uso: "Transforma um tema ou lista de tópicos em uma apresentação pronta.",
+          text: "# Slides prontos\n\n## Quando usar\nQuando eu passar um tema ou uma lista de tópicos e o público da apresentação.\n\n## Passos\n1. Defina a mensagem central em uma frase.\n2. Crie a sequência de slides: capa, problema, desenvolvimento, solução, fechamento com chamada para ação.\n3. Para cada slide: título curto, no máximo 4 tópicos curtos e a nota do apresentador.\n\n## Regras\n- Texto de slide é tópico, não parágrafo.\n- No máximo 12 slides, salvo pedido contrário." },
+        { name: "Provas e avaliações",
+          uso: "Gera questões, gabarito e critérios de correção a partir do conteúdo da aula.",
+          text: "# Provas e avaliações\n\n## Quando usar\nQuando eu passar o conteúdo ensinado e o nível da turma.\n\n## Passos\n1. Gere as questões na proporção: 40% fáceis, 40% médias, 20% difíceis.\n2. Varie os formatos: múltipla escolha, verdadeiro/falso e dissertativas curtas.\n3. Entregue a prova, o gabarito comentado e os critérios de correção das dissertativas.\n\n## Regras\n- Só cobre o conteúdo que eu passei — nada de matéria não ensinada.\n- Nas dissertativas, o critério de correção deve dizer exatamente o que vale cada ponto." },
+        { name: "Resumo de reunião",
+          uso: "Da gravação ou das anotações para decisões e tarefas claras.",
+          text: "# Resumo de reunião\n\n## Quando usar\nQuando eu passar a transcrição ou as anotações de uma reunião.\n\n## Passos\n1. Liste as decisões tomadas, uma por linha.\n2. Liste as tarefas com responsável e prazo; o que não tiver os dois, marque [a definir].\n3. Feche com os pontos que ficaram em aberto para a próxima reunião.\n\n## Regras\n- Não atribua fala ou tarefa a quem não aparece no material.\n- Mantenha nomes e valores exatamente como estão na fonte." },
+        { name: "Organizador de arquivos",
+          uso: "Classifica e organiza pastas bagunçadas com plano aprovado antes.",
+          text: "# Organizador de arquivos\n\n## Quando usar\nQuando eu apontar uma pasta para organizar.\n\n## Passos\n1. Liste todos os arquivos da pasta e classifique por tipo e assunto.\n2. Apresente o plano de organização: pastas a criar e para onde cada arquivo vai.\n3. Só mova arquivos depois da minha aprovação explícita do plano.\n4. No fim, entregue o relatório do que foi movido.\n\n## Regras\n- Nunca apague arquivo nenhum nesta skill.\n- Arquivos com nome ambíguo ficam onde estão e entram no relatório como dúvida." }
+      ];
+
+      /* ---------- Estado (localStorage) ---------- */
+      var STORAGE_KEY = "operacao-claude-progresso-v1";
+      var state = {};
+      try {
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) state = JSON.parse(raw) || {};
+      } catch (e) { state = {}; }
+
+      function saveState() {
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* sem persistência neste navegador */ }
+      }
+      function itemId(m, s, i) { return "m" + m + "s" + s + "i" + i; }
+      function esc(t) {
+        return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      var TOTAL_ITEMS = 0, TOTAL_STAGES = 0;
+      MODULES.forEach(function (mod) {
+        mod.stages.forEach(function (st) { TOTAL_ITEMS += st.checks.length; TOTAL_STAGES += 1; });
+      });
+
+      /* ---------- Render: rota de módulos ---------- */
+      var routeEl = document.getElementById("route");
+      var checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+
+      MODULES.forEach(function (mod, mi) {
+        var modEl = document.createElement("article");
+        modEl.className = "module";
+        modEl.id = "module-" + mi;
+
+        var stagesHtml = "";
+        mod.stages.forEach(function (st, si) {
+          var checksHtml = "";
+          st.checks.forEach(function (c, ci) {
+            var id = itemId(mi, si, ci);
+            checksHtml += '<li><label data-label-for="' + id + '"><input type="checkbox" id="' + id + '" data-m="' + mi + '" data-s="' + si + '" data-i="' + ci + '" /><span>' + esc(c) + "</span></label></li>";
+          });
+          stagesHtml +=
+            '<div class="stage" id="stage-' + mi + "-" + si + '">' +
+              '<div class="stage-head">' +
+                '<span class="stage-num">' + (mi + 1) + "." + (si + 1) + "</span>" +
+                '<span class="stage-title">' + esc(st.title) + "</span>" +
+                '<span class="stage-done-badge">' + checkSvg + "Concluída</span>" +
+              "</div>" +
+              '<p class="stage-detail">' + esc(st.detail) + "</p>" +
+              '<ul class="check-list">' + checksHtml + "</ul>" +
+            "</div>";
+        });
+
+        modEl.innerHTML =
+          '<button class="module-head" type="button" aria-expanded="false">' +
+            '<span class="station">' + (mi + 1) + "</span>" +
+            '<span class="mh-text"><span class="mh-name">Passo ' + (mi + 1) + " · " + esc(mod.name) + '</span>' +
+            '<span class="mh-promise" style="display:block">' + esc(mod.promise) + "</span></span>" +
+            '<span class="mh-meta"><span class="mh-count" data-count>0 de 5 etapas</span><span class="chev" aria-hidden="true">▾</span></span>' +
+          "</button>" +
+          '<div class="module-bar"><div data-bar></div></div>' +
+          '<div class="module-body"><p class="module-desc">' + esc(mod.desc) + "</p>" + stagesHtml + "</div>";
+
+        routeEl.appendChild(modEl);
+
+        var head = modEl.querySelector(".module-head");
+        head.addEventListener("click", function () {
+          var open = modEl.classList.toggle("open");
+          head.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      });
+
+      /* ---------- Render: biblioteca ---------- */
+      function renderLibrary(list, containerId, copyLabel) {
+        var container = document.getElementById(containerId);
+        list.forEach(function (item, idx) {
+          var el = document.createElement("div");
+          el.className = "lib-item";
+          el.innerHTML =
+            '<button class="lib-head" type="button" aria-expanded="false">' +
+              '<span class="lib-idx">' + (idx + 1) + ".</span>" +
+              '<span class="lib-name">' + esc(item.name) + "</span>" +
+              '<span class="chev" aria-hidden="true">▾</span>' +
+            "</button>" +
+            '<div class="lib-body">' +
+              '<p class="lib-uso"><strong>Uso:</strong> ' + esc(item.uso) + "</p>" +
+              '<pre class="lib-text"></pre>' +
+              '<button class="copy-btn" type="button">' + copyLabel + "</button>" +
+            "</div>";
+          el.querySelector(".lib-text").textContent = item.text;
+          var head = el.querySelector(".lib-head");
+          head.addEventListener("click", function () {
+            var open = el.classList.toggle("open");
+            head.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+          var copyBtn = el.querySelector(".copy-btn");
+          copyBtn.addEventListener("click", function () {
+            copyText(item.text, copyBtn, copyLabel);
+          });
+          container.appendChild(el);
+        });
+      }
+
+      function copyText(text, btn, label) {
+        function done() {
+          btn.textContent = "Copiado ✓";
+          btn.classList.add("copied");
+          window.setTimeout(function () { btn.textContent = label; btn.classList.remove("copied"); }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) { /* usuário pode selecionar manualmente */ }
+        document.body.removeChild(ta);
+      }
+
+      renderLibrary(PROMPTS, "promptList", "Copiar prompt");
+      renderLibrary(SKILLS, "skillList", "Copiar modelo");
+
+      /* ---------- Progresso ---------- */
+      var ringFill = document.getElementById("ringFill");
+      var ringPct = document.getElementById("ringPct");
+      var panelTitle = document.getElementById("panelTitle");
+      var panelText = document.getElementById("panelText");
+      var CIRC = 314.16;
+
+      function stageDone(mi, si) {
+        var st = MODULES[mi].stages[si];
+        for (var i = 0; i < st.checks.length; i++) {
+          if (!state[itemId(mi, si, i)]) return false;
+        }
+        return true;
+      }
+      function nextIncomplete() {
+        for (var mi = 0; mi < MODULES.length; mi++) {
+          for (var si = 0; si < MODULES[mi].stages.length; si++) {
+            if (!stageDone(mi, si)) return { m: mi, s: si };
+          }
+        }
+        return null;
+      }
+
+      function refreshProgress() {
+        var checked = 0;
+        Object.keys(state).forEach(function (k) { if (state[k]) checked++; });
+        var pct = TOTAL_ITEMS ? Math.round((checked / TOTAL_ITEMS) * 100) : 0;
+        ringFill.style.strokeDashoffset = String(CIRC - (CIRC * pct) / 100);
+        ringPct.textContent = pct + "%";
+
+        var stagesDone = 0;
+        MODULES.forEach(function (mod, mi) {
+          var doneCount = 0;
+          mod.stages.forEach(function (st, si) {
+            var d = stageDone(mi, si);
+            if (d) { doneCount++; stagesDone++; }
+            var stageEl = document.getElementById("stage-" + mi + "-" + si);
+            if (stageEl) stageEl.classList.toggle("done", d);
+          });
+          var modEl = document.getElementById("module-" + mi);
+          if (modEl) {
+            modEl.classList.toggle("done", doneCount === mod.stages.length);
+            modEl.querySelector("[data-count]").textContent = doneCount + " de " + mod.stages.length + " etapas";
+            modEl.querySelector("[data-bar]").style.width = (doneCount / mod.stages.length) * 100 + "%";
+          }
+        });
+
+        var next = nextIncomplete();
+        if (!next) {
+          panelTitle.textContent = "Roadmap completo!";
+          panelText.innerHTML = "Você concluiu as <strong>30 etapas</strong> dos 6 passos. Da instalação ao agente rodando — o Claude agora trabalha por você.";
+          document.getElementById("continueBtn").textContent = "Revisar a rota";
+        } else if (checked === 0) {
+          panelTitle.textContent = "Comece pelo Passo 1";
+          panelText.innerHTML = "Você ainda não concluiu nenhuma etapa. Próxima: <span class=\"next-name\">" +
+            (next.m + 1) + "." + (next.s + 1) + " — " + esc(MODULES[next.m].stages[next.s].title) + "</span> (Passo " + (next.m + 1) + " · " + esc(MODULES[next.m].name) + ").";
+          document.getElementById("continueBtn").textContent = "Começar agora";
+        } else {
+          panelTitle.textContent = stagesDone + " de " + TOTAL_STAGES + " etapas concluídas";
+          panelText.innerHTML = "Continue de onde parou: <span class=\"next-name\">" +
+            (next.m + 1) + "." + (next.s + 1) + " — " + esc(MODULES[next.m].stages[next.s].title) + "</span> (Passo " + (next.m + 1) + " · " + esc(MODULES[next.m].name) + ").";
+          document.getElementById("continueBtn").textContent = "Continuar de onde parei";
+        }
+      }
+
+      /* Restaurar estado salvo */
+      MODULES.forEach(function (mod, mi) {
+        mod.stages.forEach(function (st, si) {
+          st.checks.forEach(function (c, ci) {
+            var id = itemId(mi, si, ci);
+            var input = document.getElementById(id);
+            if (input && state[id]) {
+              input.checked = true;
+              input.closest("label").classList.add("checked");
+            }
+          });
+        });
+      });
+
+      /* Abrir o passo da próxima etapa ao carregar */
+      (function openNextModule() {
+        var next = nextIncomplete() || { m: 0, s: 0 };
+        var modEl = document.getElementById("module-" + next.m);
+        if (modEl) {
+          modEl.classList.add("open");
+          modEl.querySelector(".module-head").setAttribute("aria-expanded", "true");
+        }
+      })();
+
+      refreshProgress();
+
+      /* Marcar itens */
+      document.querySelectorAll('.check-list input[type="checkbox"]').forEach(function (input) {
+        input.addEventListener("change", function () {
+          var id = input.id;
+          if (input.checked) state[id] = true; else delete state[id];
+          input.closest("label").classList.toggle("checked", input.checked);
+          saveState();
+          refreshProgress();
+        });
+      });
+
+      /* Continuar de onde parei */
+      document.getElementById("continueBtn").addEventListener("click", function () {
+        var next = nextIncomplete();
+        var target;
+        if (!next) {
+          target = document.getElementById("rota");
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        var modEl = document.getElementById("module-" + next.m);
+        if (modEl && !modEl.classList.contains("open")) {
+          modEl.classList.add("open");
+          modEl.querySelector(".module-head").setAttribute("aria-expanded", "true");
+        }
+        target = document.getElementById("stage-" + next.m + "-" + next.s);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.classList.remove("flash");
+          void target.offsetWidth;
+          target.classList.add("flash");
+        }
+      });
+    </script>
+  </body>
+</html>
