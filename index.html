@@ -406,6 +406,18 @@
       .bonus.unlocked .b-icon { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
       .bonus.unlocked .b-tag { color: var(--accent-strong); }
 
+
+      .lesson { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 8px 22px 22px; }
+      .lesson h3 { font-size: 22px; margin: 22px 0 8px; }
+      .lesson h4 { font-family: "Manrope", system-ui, sans-serif; font-size: 16.5px; font-weight: 800; margin: 18px 0 6px; color: var(--accent-strong); }
+      .lesson p, .lesson li { color: var(--ink-soft); font-size: 15.5px; }
+      .lesson p { margin: 0 0 10px; }
+      .lesson strong { color: var(--ink); }
+      .lesson ol { padding-left: 20px; margin: 0 0 10px; }
+      .lesson ol li { margin-bottom: 8px; }
+      .lesson .note { background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; margin: 14px 0; }
+      .lesson .copy-btn { margin-bottom: 10px; }
+
       footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 13.5px; }
       footer p { margin: 0 0 6px; }
     </style>
@@ -459,8 +471,67 @@
               <div class="b-left" id="bonusLeft"></div>
               <div class="b-bar"><div id="bonusBar"></div></div>
             </div>
+
+            <div id="bonusOpenWrap" hidden>
+              <button class="btn" id="bonusToggle" type="button" style="margin-top:14px" aria-expanded="false">Abrir a aula</button>
+            </div>
           </div>
         </div>
+        <article class="lesson" id="bonusLesson" hidden>
+          <h3>Do curso para o primeiro cliente</h3>
+          <p>Você chegou ao fim dos 6 passos. Isso quer dizer que hoje você sabe fazer coisas que a maioria das pessoas ao seu redor não sabe: pedir do jeito certo, delegar uma tarefa inteira, criar uma skill, ligar o Claude no e-mail e na agenda e deixar um agente rodando na rotina.</p>
+          <p>Muita gente que você conhece gasta horas toda semana com tarefas que você já aprendeu a passar para o Claude. Esta aula mostra um caminho para transformar isso em serviço: alguém te paga para montar no negócio dele o que você montou para você.</p>
+          <p>Sem promessa: não existe valor garantido e ninguém fica rico com uma aula. O que existe é uma habilidade que resolve um problema real, e um jeito organizado de oferecer. O resto depende de você ir atrás.</p>
+
+          <h3>Parte 1: três serviços que você já sabe entregar</h3>
+          <p>Todos os três usam só o que está nos 6 passos. Escolha <strong>um</strong> para começar.</p>
+          <h4>Serviço 1: Assistente configurado</h4>
+          <p><strong>O que é:</strong> você cria de 3 a 5 skills sob medida para a pessoa (respostas de e-mail no tom dela, propostas, resumo de reuniões, o que for repetitivo no dia dela), instala no Claude dela e ensina a usar.</p>
+          <p><strong>Para quem:</strong> autônomos e pequenos negócios que respondem muita mensagem e escrevem muito documento: corretores, contadores, consultórios, prestadores de serviço, lojas pequenas.</p>
+          <p><strong>De onde vem no curso:</strong> Passo 2 (Prompt) e Passo 4 (Skills).</p>
+          <p><strong>Entrega:</strong> as skills instaladas e testadas com material real da pessoa, mais uma folha simples dizendo quando usar cada uma.</p>
+          <h4>Serviço 2: Rotina conectada</h4>
+          <p><strong>O que é:</strong> você liga o Claude da pessoa ao Gmail, ao Drive e à agenda e monta um ou dois fluxos que rodam toda semana. Exemplo: toda segunda, um resumo dos e-mails importantes com a agenda da semana e os documentos que vão ser precisos.</p>
+          <p><strong>Para quem:</strong> quem já usa o Claude mas ainda copia e cola tudo na mão.</p>
+          <p><strong>De onde vem no curso:</strong> Passo 5 (Conectar) e Passo 6 (Agentes).</p>
+          <p><strong>Entrega:</strong> as conexões feitas, o fluxo rodando supervisionado por uma semana e o ajuste final.</p>
+          <h4>Serviço 3: Produção recorrente</h4>
+          <p><strong>O que é:</strong> você mesmo faz, todo mês, um trabalho que a pessoa precisa e que você produz rápido com o Claude: relatório mensal, atas das reuniões, propostas comerciais, organização de documentos.</p>
+          <p><strong>Para quem:</strong> quem não quer aprender a ferramenta, só quer o trabalho pronto.</p>
+          <p><strong>De onde vem no curso:</strong> Passo 3 (Delegar) e as skills que você já tem em <a href="#minhas-skills">Minhas Skills</a>.</p>
+          <p><strong>Entrega:</strong> o material pronto no prazo combinado, todo mês.</p>
+          <p class="note"><strong>Conta do cliente:</strong> nos serviços 1 e 2, o trabalho fica instalado no Claude da própria pessoa. Então o cliente precisa ter uma conta dele no Claude, num plano pago, como você aprendeu no Passo 1. Avise isso logo na primeira conversa, para o custo da assinatura não aparecer de surpresa. No serviço 3, quem usa o Claude é você, na sua conta.</p>
+          <p class="note"><strong>Atenção nos três:</strong> você trabalha com dados de outra pessoa. Peça autorização por escrito para acessar e-mail, arquivos e agenda, não guarde nada além do necessário e combine o que acontece com os dados no fim do serviço (aqui no Brasil vale a LGPD). Revise tudo o que o Claude produzir antes de entregar: a responsabilidade pelo resultado é sua.</p>
+
+          <h3>Parte 2: como cobrar</h3>
+          <p>Não vou te dar uma tabela de preços, porque o valor certo muda com a sua cidade, o cliente e o serviço. O que dá para fazer é usar um método.</p>
+          <ol>
+            <li><strong>Comece pelo tempo que você devolve.</strong> Pergunte quanto tempo a tarefa toma da pessoa hoje e use a seção <a href="#tempo">Tempo economizado</a> para mostrar em números quantas horas por mês isso vira. A conversa sai de "quanto custa" para "quanto vale ter essas horas de volta".</li>
+            <li><strong>Cobre por entrega, não por hora.</strong> "Três skills instaladas e testadas" é mais fácil de vender e de comprar do que "X horas do meu tempo". Defina o que está incluído e o que não está.</li>
+            <li><strong>Separe o projeto da manutenção.</strong> Os serviços 1 e 2 são um projeto com começo e fim. Depois, você pode oferecer um valor mensal para ajustes e skills novas. O serviço 3 já nasce mensal.</li>
+            <li><strong>Comece com um piloto.</strong> No primeiro cliente, ofereça um piloto pequeno com preço reduzido, com começo e fim claros. Em troca, peça permissão para contar o caso, com as palavras do próprio cliente, se ele gostar.</li>
+          </ol>
+          <p><strong>Para chegar ao seu número:</strong> some quanto tempo você leva para entregar (conte as reuniões e os ajustes), decida quanto quer que valha a sua hora e compare com o tempo que o cliente economiza por mês. Se o seu preço é bem menor do que o valor das horas que ele recupera, a conta fecha para os dois lados.</p>
+
+          <h3>Parte 3: o primeiro cliente</h3>
+          <p>O primeiro cliente quase sempre vem de quem já te conhece, não de anúncio.</p>
+          <ol>
+            <li><strong>Faça uma lista de 20 nomes.</strong> Pessoas que você conhece e que têm um negócio ou um trabalho cheio de tarefa repetitiva. Amigos, ex-colegas, o seu contador, o dono do comércio que você frequenta.</li>
+            <li><strong>Mostre antes de oferecer.</strong> Use você mesmo como prova: as suas skills em Minhas Skills e as suas horas em Tempo economizado. Uma demonstração de 5 minutos no seu computador vale mais do que qualquer explicação.</li>
+            <li><strong>Ofereça uma conversa curta, não um serviço.</strong> Use a mensagem modelo abaixo e adapte.</li>
+            <li><strong>Na conversa, pergunte mais do que fala.</strong> Que tarefa toma mais tempo? Quantas vezes por semana? Quem faz hoje? Anote os minutos: eles viram a sua proposta.</li>
+            <li><strong>Mande a proposta no mesmo dia.</strong> Uma página: o problema que ele contou, o que você vai entregar, o prazo, o preço e o que não está incluído. Você pode pedir ao Claude para montar essa proposta a partir das suas anotações.</li>
+            <li><strong>Entregue bem o primeiro.</strong> Um cliente satisfeito indica outro. Esse é o jeito mais simples de conseguir o segundo.</li>
+          </ol>
+          <pre class="lib-text" id="bonusMsg">Oi, [nome]. Aprendi a usar o Claude, uma inteligência artificial, para fazer por mim tarefas que tomavam horas da minha semana. Fiquei pensando que no seu [negócio/trabalho] deve ter coisa parecida, tipo [exemplo concreto]. Topa uma conversa de 20 minutos para eu te mostrar e ver se faz sentido para você? Sem compromisso.</pre>
+          <button class="copy-btn" type="button" id="bonusMsgCopy">Copiar mensagem</button>
+
+          <h3>Exercício do bônus</h3>
+          <ul class="check-list" id="bonusChecks"></ul>
+
+          <h3>Fechamento</h3>
+          <p>Você não precisa ser expert em tecnologia para fazer isso. Precisa saber usar o que aprendeu nos 6 passos e ter coragem de mostrar para alguém. Comece pequeno, entregue bem e ajuste com cada cliente.</p>
+        </article>
       </section>
 
       <section id="biblioteca">
@@ -990,8 +1061,10 @@
         document.getElementById("bonusIcon").innerHTML = unlocked ? openSvg : lockSvg;
         document.getElementById("bonusTag").textContent = unlocked ? "Bônus · destravado" : "Bônus · trancado";
         document.getElementById("bonusProgress").hidden = unlocked;
+        document.getElementById("bonusOpenWrap").hidden = !unlocked;
+        if (!unlocked) document.getElementById("bonusLesson").hidden = true;
         if (unlocked) {
-          document.getElementById("bonusText").innerHTML = "Você terminou os 6 passos e destravou o bônus. <strong>A aula está em produção e aparece aqui assim que for publicada.</strong> Seu acesso já está liberado neste navegador.";
+          document.getElementById("bonusText").textContent = "Você terminou os 6 passos e destravou o bônus: como transformar o que você aprendeu em serviços que outras pessoas pagam para receber.";
         } else {
           document.getElementById("bonusText").textContent = "Uma aula extra para quem chega ao fim: como transformar o que você aprendeu em serviços que outras pessoas pagam para receber. Libera quando você concluir o Passo 6.";
           document.getElementById("bonusLeft").textContent = left === 1 ? "Falta 1 etapa para destravar" : "Faltam " + left + " etapas para destravar";
@@ -1078,6 +1151,44 @@
           refreshProgress();
         });
       });
+
+      /* ---------- Aula bônus ---------- */
+      (function () {
+        var toggle = document.getElementById("bonusToggle");
+        var lesson = document.getElementById("bonusLesson");
+        toggle.addEventListener("click", function () {
+          lesson.hidden = !lesson.hidden;
+          toggle.textContent = lesson.hidden ? "Abrir a aula" : "Fechar a aula";
+          toggle.setAttribute("aria-expanded", lesson.hidden ? "false" : "true");
+          if (!lesson.hidden) lesson.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        var msgBtn = document.getElementById("bonusMsgCopy");
+        msgBtn.addEventListener("click", function () { copyText(document.getElementById("bonusMsg").textContent, msgBtn, "Copiar mensagem"); });
+        var KEY = "operacao-claude-bonus-v1";
+        var done = {};
+        try { done = JSON.parse(window.localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+        var items = [
+          "Escolhi um dos três serviços para começar",
+          "Registrei no Tempo economizado as tarefas que eu mesmo automatizei, para usar como prova",
+          "Fiz a minha lista de 20 nomes",
+          "Enviei a mensagem para pelo menos 5 pessoas",
+          "Fiz a primeira conversa e anotei quanto tempo a tarefa toma do cliente",
+          "Mandei a primeira proposta"
+        ];
+        var ul = document.getElementById("bonusChecks");
+        items.forEach(function (t, i) {
+          var id = "bonus-" + i;
+          var li = document.createElement("li");
+          li.innerHTML = '<label' + (done[id] ? ' class="checked"' : '') + '><input type="checkbox" id="' + id + '"' + (done[id] ? " checked" : "") + ' /><span>' + esc(t) + "</span></label>";
+          var input = li.querySelector("input");
+          input.addEventListener("change", function () {
+            if (input.checked) done[id] = true; else delete done[id];
+            input.closest("label").classList.toggle("checked", input.checked);
+            try { window.localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+          });
+          ul.appendChild(li);
+        });
+      })();
 
       /* Continuar de onde parei */
       document.getElementById("continueBtn").addEventListener("click", function () {
