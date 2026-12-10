@@ -382,6 +382,30 @@
       .module-link { font-size: 14.5px; margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); }
       .module-link a { font-weight: 800; }
 
+
+      /* ---------- Bônus (trancado até o fim do Roadmap) ---------- */
+      .bonus {
+        margin-top: 6px; border-radius: 20px; padding: 22px 20px;
+        border: 2px dashed var(--line); background: var(--surface-2);
+        display: flex; gap: 16px; align-items: flex-start;
+      }
+      .bonus .b-icon {
+        flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--surface); border: 2px solid var(--line); color: var(--muted);
+      }
+      .bonus .b-icon svg { width: 20px; height: 20px; }
+      .bonus .b-text { flex: 1 1 auto; min-width: 0; }
+      .bonus .b-tag { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+      .bonus h3 { font-size: 22px; margin-bottom: 6px; }
+      .bonus p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+      .bonus .b-left { margin-top: 12px; font-size: 14px; font-weight: 800; color: var(--ink); }
+      .bonus .b-bar { height: 6px; background: var(--bg-soft); border-radius: 99px; margin-top: 8px; overflow: hidden; max-width: 320px; }
+      .bonus .b-bar > div { height: 100%; background: var(--muted); width: 0%; transition: width 0.4s ease; }
+      .bonus.unlocked { border-style: solid; border-color: var(--accent); background: var(--surface); box-shadow: var(--shadow); }
+      .bonus.unlocked .b-icon { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .bonus.unlocked .b-tag { color: var(--accent-strong); }
+
       footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 13.5px; }
       footer p { margin: 0 0 6px; }
     </style>
@@ -425,6 +449,18 @@
         <div class="sec-head"><span class="num">01</span><h2>A rota</h2></div>
         <p class="sec-sub">Seis estações, na ordem. Cada passo tem 5 etapas guiadas com checklist — conclua uma etapa por dia e, em cerca de um mês, o Claude trabalha por você.</p>
         <div class="route" id="route"></div>
+        <div class="bonus" id="bonus" aria-live="polite">
+          <div class="b-icon" id="bonusIcon" aria-hidden="true"></div>
+          <div class="b-text">
+            <p class="b-tag" id="bonusTag">Bônus · trancado</p>
+            <h3>Do curso para o primeiro cliente</h3>
+            <p id="bonusText">Uma aula extra para quem chega ao fim: como transformar o que você aprendeu em serviços que outras pessoas pagam para receber. Libera quando você concluir o Passo 6.</p>
+            <div id="bonusProgress">
+              <div class="b-left" id="bonusLeft"></div>
+              <div class="b-bar"><div id="bonusBar"></div></div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="biblioteca">
@@ -943,6 +979,26 @@
         return null;
       }
 
+      function refreshBonus(stagesDone) {
+        var el = document.getElementById("bonus");
+        if (!el) return;
+        var lockSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+        var openSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
+        var left = TOTAL_STAGES - stagesDone;
+        var unlocked = left <= 0;
+        el.classList.toggle("unlocked", unlocked);
+        document.getElementById("bonusIcon").innerHTML = unlocked ? openSvg : lockSvg;
+        document.getElementById("bonusTag").textContent = unlocked ? "Bônus · destravado" : "Bônus · trancado";
+        document.getElementById("bonusProgress").hidden = unlocked;
+        if (unlocked) {
+          document.getElementById("bonusText").innerHTML = "Você terminou os 6 passos e destravou o bônus. <strong>A aula está em produção e aparece aqui assim que for publicada.</strong> Seu acesso já está liberado neste navegador.";
+        } else {
+          document.getElementById("bonusText").textContent = "Uma aula extra para quem chega ao fim: como transformar o que você aprendeu em serviços que outras pessoas pagam para receber. Libera quando você concluir o Passo 6.";
+          document.getElementById("bonusLeft").textContent = left === 1 ? "Falta 1 etapa para destravar" : "Faltam " + left + " etapas para destravar";
+          document.getElementById("bonusBar").style.width = (stagesDone / TOTAL_STAGES) * 100 + "%";
+        }
+      }
+
       function refreshProgress() {
         var checked = 0;
         Object.keys(state).forEach(function (k) { if (state[k]) checked++; });
@@ -967,11 +1023,12 @@
           }
         });
 
+        refreshBonus(stagesDone);
         var next = nextIncomplete();
         if (!next) {
           panelTitle.textContent = "Roadmap completo!";
-          panelText.innerHTML = "Você concluiu as <strong>30 etapas</strong> dos 6 passos. Da instalação ao agente rodando — o Claude agora trabalha por você.";
-          document.getElementById("continueBtn").textContent = "Revisar a rota";
+          panelText.innerHTML = "Você concluiu as <strong>30 etapas</strong> dos 6 passos. Da instalação ao agente rodando — o Claude agora trabalha por você. E o bônus foi destravado.";
+          document.getElementById("continueBtn").textContent = "Ver o bônus";
         } else if (checked === 0) {
           panelTitle.textContent = "Comece pelo Passo 1";
           panelText.innerHTML = "Você ainda não concluiu nenhuma etapa. Próxima: <span class=\"next-name\">" +
@@ -1027,8 +1084,8 @@
         var next = nextIncomplete();
         var target;
         if (!next) {
-          target = document.getElementById("rota");
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          target = document.getElementById("bonus") || document.getElementById("rota");
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
           return;
         }
         var modEl = document.getElementById("module-" + next.m);
