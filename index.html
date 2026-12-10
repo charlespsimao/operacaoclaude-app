@@ -68,6 +68,7 @@
         }
       }
       * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
       html { scroll-behavior: smooth; }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -153,6 +154,11 @@
         color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none;
       }
       .chips a:hover { border-color: var(--accent); color: var(--accent-strong); }
+      @media (max-width: 640px) {
+        .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -18px; margin-right: -18px; padding-left: 18px; padding-right: 18px; }
+        .chips::-webkit-scrollbar { display: none; }
+        .chips a { flex: 0 0 auto; white-space: nowrap; }
+      }
 
       /* ---------- Sections ---------- */
       section { margin-top: 48px; scroll-margin-top: 76px; }
@@ -314,6 +320,68 @@
       .plan .btn { margin-top: auto; width: 100%; }
       .plans-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 16px; }
 
+
+      /* ---------- Minhas Skills / Tempo economizado ---------- */
+      .tool-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 20px; padding: 20px; margin-bottom: 16px;
+      }
+      .tool-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+      .tool-bar + .form:not([hidden]) { margin-top: 18px; }
+      .tool-bar .count { color: var(--muted); font-size: 14px; font-weight: 700; }
+      .form { display: grid; gap: 14px; }
+      .form[hidden] { display: none; }
+      .form h3 { font-size: 20px; }
+      .field { display: grid; gap: 6px; }
+      .field label { font-size: 14px; font-weight: 800; color: var(--ink); }
+      .field .hint { font-size: 13px; color: var(--muted); font-weight: 500; }
+      .field input, .field textarea, .field select {
+        width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 12px; padding: 12px 14px; min-height: 48px;
+      }
+      .field textarea { min-height: 150px; resize: vertical; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; line-height: 1.55; }
+      .field textarea.plain { font-family: inherit; font-size: 16px; min-height: 80px; }
+      .field input:focus, .field textarea:focus, .field select:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      .row2 { display: grid; gap: 14px; }
+      @media (min-width: 560px) { .row2 { grid-template-columns: 1fr 1fr; } }
+      .form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .form-error { color: var(--accent-strong); font-size: 14px; font-weight: 700; margin: 0; }
+      .empty {
+        border: 2px dashed var(--line); border-radius: 16px;
+        padding: 22px 18px; color: var(--ink-soft); font-size: 15px; text-align: center;
+      }
+      .empty strong { color: var(--ink); }
+      .item-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .copy-btn.danger { color: var(--accent-strong); }
+      .copy-btn.danger.confirm { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--accent-ink); }
+      .lib-meta { font-size: 12.5px; color: var(--muted); font-weight: 700; margin: -6px 0 12px; }
+      .use-model { margin-top: 10px; }
+
+      .totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+      .total-box {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; padding: 16px 14px;
+      }
+      .total-box.main { background: var(--accent-soft); border-color: var(--accent); }
+      .total-box .t-val { font-family: "Newsreader", Georgia, serif; font-size: clamp(28px, 7vw, 40px); font-weight: 600; line-height: 1; }
+      .total-box .t-unit { font-size: 15px; font-weight: 700; color: var(--ink-soft); margin-left: 2px; }
+      .total-box .t-label { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 6px; }
+      @media (max-width: 480px) { .totals { gap: 8px; } .total-box { padding: 14px 10px; } .total-box .t-val { font-size: 28px; } }
+      .time-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .time-item {
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 14px; padding: 12px 14px;
+      }
+      .time-item .ti-text { flex: 1 1 200px; min-width: 0; }
+      .time-item .ti-name { font-weight: 800; font-size: 15.5px; line-height: 1.3; }
+      .time-item .ti-sub { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+      .time-item .ti-week { font-family: "Newsreader", Georgia, serif; font-size: 20px; font-weight: 600; white-space: nowrap; }
+      .time-item .ti-week small { font-family: "Manrope", system-ui, sans-serif; font-size: 12px; font-weight: 700; color: var(--muted); }
+      .module-link { font-size: 14.5px; margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); }
+      .module-link a { font-weight: 800; }
+
       footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 13.5px; }
       footer p { margin: 0 0 6px; }
     </style>
@@ -323,7 +391,7 @@
       <header class="hero">
         <p class="method">Método Roadmap Claude</p>
         <h1>Claude na prática, <em>um passo por dia</em>.</h1>
-        <p class="lead">Para quem usa o computador para trabalhar: <strong>seis passos guiados</strong> até o Claude fazer o trabalho por você — sem saber programar. Marque cada item do checklist ao concluir; seu progresso fica salvo neste navegador.</p>
+        <p class="lead">Para quem usa o computador para trabalhar: <strong>seis passos guiados</strong> até o Claude fazer o trabalho por você — sem saber programar. Marque cada item do checklist ao concluir, guarde suas skills e veja em números o tempo que você parou de gastar. Tudo fica salvo neste navegador.</p>
       </header>
 
       <div class="panel" id="progresso">
@@ -347,6 +415,8 @@
       <nav class="chips" aria-label="Seções da plataforma">
         <a href="#rota">A rota</a>
         <a href="#biblioteca">Biblioteca</a>
+        <a href="#minhas-skills">Minhas Skills</a>
+        <a href="#tempo">Tempo economizado</a>
         <a href="#novidade">Novidade do mês</a>
         <a href="#planos">Planos</a>
       </nav>
@@ -368,8 +438,93 @@
         <div id="skillList"></div>
       </section>
 
+
+      <section id="minhas-skills">
+        <div class="sec-head"><span class="num">03</span><h2>Minhas Skills</h2></div>
+        <p class="sec-sub">Sua biblioteca pessoal. Toda skill que você criar no curso, principalmente no Passo 4, fica guardada aqui com nome, o que ela faz e as instruções, pronta para copiar e colar no Claude.</p>
+        <div class="tool-card">
+          <div class="tool-bar">
+            <span class="count" id="mySkillsCount">Nenhuma skill salva ainda</span>
+            <button class="btn" id="newSkillBtn" type="button">+ Nova skill</button>
+          </div>
+          <form class="form" id="skillForm" hidden novalidate>
+            <h3 id="skillFormTitle">Nova skill</h3>
+            <div class="field">
+              <label for="skName">Nome da skill</label>
+              <input id="skName" type="text" maxlength="80" placeholder="Ex.: Respostas de e-mail para clientes" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="skWhat">O que ela faz <span class="hint">(uma ou duas frases)</span></label>
+              <textarea id="skWhat" class="plain" maxlength="400" placeholder="Ex.: Lê o e-mail do cliente e escreve a resposta no meu tom, pronta para enviar."></textarea>
+            </div>
+            <div class="field">
+              <label for="skText">Instruções / prompt <span class="hint">(o texto que você cola no Claude)</span></label>
+              <textarea id="skText" placeholder="# Nome da skill&#10;&#10;## Quando usar&#10;...&#10;&#10;## Passos&#10;1. ...&#10;&#10;## Regras&#10;- ..."></textarea>
+            </div>
+            <p class="form-error" id="skError" hidden></p>
+            <div class="form-actions">
+              <button class="btn" type="submit" id="skSave">Salvar skill</button>
+              <button class="btn ghost" type="button" id="skCancel">Cancelar</button>
+            </div>
+          </form>
+        </div>
+        <div id="mySkillsList"></div>
+      </section>
+
+      <section id="tempo">
+        <div class="sec-head"><span class="num">04</span><h2>Tempo economizado</h2></div>
+        <p class="sec-sub">Registre cada tarefa que você passou para o Claude e quanto tempo ela tomava. A conta é feita aqui, em números: quantas horas por semana e por mês você parou de gastar.</p>
+        <div class="totals" aria-live="polite">
+          <div class="total-box main">
+            <div><span class="t-val" id="totWeek">0</span><span class="t-unit">h</span></div>
+            <div class="t-label">por semana</div>
+          </div>
+          <div class="total-box">
+            <div><span class="t-val" id="totMonth">0</span><span class="t-unit">h</span></div>
+            <div class="t-label">por mês</div>
+          </div>
+          <div class="total-box year">
+            <div><span class="t-val" id="totYear">0</span><span class="t-unit">h</span></div>
+            <div class="t-label">por ano</div>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-bar">
+            <span class="count" id="timeCount">Nenhuma tarefa registrada ainda</span>
+            <button class="btn" id="newTimeBtn" type="button">+ Registrar tarefa</button>
+          </div>
+          <form class="form" id="timeForm" hidden novalidate>
+            <h3 id="timeFormTitle">Registrar tarefa</h3>
+            <div class="field">
+              <label for="tmName">Tarefa que o Claude faz por você</label>
+              <input id="tmName" type="text" maxlength="90" placeholder="Ex.: Responder e-mails de clientes" autocomplete="off" />
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="tmMin">Minutos economizados</label>
+                <input id="tmMin" type="number" inputmode="numeric" min="1" max="6000" step="1" placeholder="Ex.: 30" />
+              </div>
+              <div class="field">
+                <label for="tmFreq">Com que frequência</label>
+                <select id="tmFreq">
+                  <option value="dia">por dia útil (5 por semana)</option>
+                  <option value="semana" selected>por semana</option>
+                  <option value="mes">por mês</option>
+                </select>
+              </div>
+            </div>
+            <p class="form-error" id="tmError" hidden></p>
+            <div class="form-actions">
+              <button class="btn" type="submit">Salvar tarefa</button>
+              <button class="btn ghost" type="button" id="tmCancel">Cancelar</button>
+            </div>
+          </form>
+        </div>
+        <ul class="time-list" id="timeList"></ul>
+      </section>
+
       <section id="novidade">
-        <div class="sec-head"><span class="num">03</span><h2>Novidade do mês</h2></div>
+        <div class="sec-head"><span class="num">05</span><h2>Novidade do mês</h2></div>
         <p class="sec-sub">A assinatura inclui conteúdo novo todo mês: modelos, skills e fluxos novos entram na biblioteca.</p>
         <div class="news-card">
           <p class="news-tag">Este mês</p>
@@ -379,7 +534,7 @@
       </section>
 
       <section id="planos">
-        <div class="sec-head"><span class="num">04</span><h2>Planos</h2></div>
+        <div class="sec-head"><span class="num">06</span><h2>Planos</h2></div>
         <p class="sec-sub">Acesso completo à plataforma, à biblioteca e ao conteúdo novo de cada mês. Sem fidelidade: cancele quando quiser.</p>
         <div class="plans">
           <div class="plan">
@@ -414,7 +569,7 @@
 
       <footer>
         <p><strong>Operação Claude</strong> — Claude na prática, um passo por dia. Método Roadmap Claude: Base, Prompt, Delegar, Skills, Conectar, Agentes.</p>
-        <p>Seu progresso é salvo apenas neste navegador, neste aparelho.</p>
+        <p>Seu progresso, suas skills e o tempo economizado ficam salvos apenas neste navegador, neste aparelho.</p>
       </footer>
     </div>
 
@@ -643,6 +798,12 @@
         mod.stages.forEach(function (st) { TOTAL_ITEMS += st.checks.length; TOTAL_STAGES += 1; });
       });
 
+      function moduleLink(name) {
+        if (name === "Skills") return '<p class="module-link">Criou uma skill? Guarde em <a href="#minhas-skills">Minhas Skills</a> para achar e copiar quando precisar.</p>';
+        if (name === "Delegar" || name === "Agentes") return '<p class="module-link">Passou uma tarefa para o Claude? Registre em <a href="#tempo">Tempo economizado</a> e veja quantas horas você ganhou.</p>';
+        return "";
+      }
+
       /* ---------- Render: rota de módulos ---------- */
       var routeEl = document.getElementById("route");
       var checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
@@ -679,7 +840,7 @@
             '<span class="mh-meta"><span class="mh-count" data-count>0 de 5 etapas</span><span class="chev" aria-hidden="true">▾</span></span>' +
           "</button>" +
           '<div class="module-bar"><div data-bar></div></div>' +
-          '<div class="module-body"><p class="module-desc">' + esc(mod.desc) + "</p>" + stagesHtml + "</div>";
+          '<div class="module-body"><p class="module-desc">' + esc(mod.desc) + "</p>" + stagesHtml + moduleLink(mod.name) + "</div>";
 
         routeEl.appendChild(modEl);
 
@@ -743,6 +904,21 @@
 
       renderLibrary(PROMPTS, "promptList", "Copiar prompt");
       renderLibrary(SKILLS, "skillList", "Copiar modelo");
+      (function addUseModelButtons() {
+        var items = document.querySelectorAll("#skillList .lib-item");
+        items.forEach(function (el, idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "copy-btn use-model";
+          b.textContent = "Salvar nas Minhas Skills";
+          b.style.marginLeft = "8px";
+          b.addEventListener("click", function () {
+            var m = SKILLS[idx];
+            window.MinhasSkills.openWithModel(m.name, m.uso, m.text);
+          });
+          el.querySelector(".lib-body").appendChild(b);
+        });
+      })();
 
       /* ---------- Progresso ---------- */
       var ringFill = document.getElementById("ringFill");
@@ -868,6 +1044,245 @@
           target.classList.add("flash");
         }
       });
+    </script>
+
+    <script>
+      "use strict";
+      /* ---------- Armazenamento local (sem login) ---------- */
+      function lsLoad(key) {
+        try { var r = window.localStorage.getItem(key); var v = r ? JSON.parse(r) : []; return Array.isArray(v) ? v : []; }
+        catch (e) { return []; }
+      }
+      function lsSave(key, val) {
+        try { window.localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+      }
+      function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+      function escH(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function fmtDate(ts) {
+        try { return new Date(ts).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }); } catch (e) { return ""; }
+      }
+      function copyTo(text, btn, label) {
+        function done() {
+          btn.textContent = "Copiado ✓"; btn.classList.add("copied");
+          window.setTimeout(function () { btn.textContent = label; btn.classList.remove("copied"); }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      }
+      /* Botão de excluir em dois toques (sem janela de confirmação) */
+      function armDelete(btn, onConfirm) {
+        btn.addEventListener("click", function () {
+          if (btn.classList.contains("confirm")) { onConfirm(); return; }
+          btn.classList.add("confirm"); btn.textContent = "Toque de novo para excluir";
+          window.setTimeout(function () { btn.classList.remove("confirm"); btn.textContent = "Excluir"; }, 3500);
+        });
+      }
+
+      /* ================= MINHAS SKILLS ================= */
+      (function () {
+        var KEY = "operacao-claude-minhas-skills-v1";
+        var skills = lsLoad(KEY);
+        var editingId = null;
+        var openId = null;
+
+        var form = document.getElementById("skillForm");
+        var fName = document.getElementById("skName");
+        var fWhat = document.getElementById("skWhat");
+        var fText = document.getElementById("skText");
+        var fErr = document.getElementById("skError");
+        var fTitle = document.getElementById("skillFormTitle");
+        var newBtn = document.getElementById("newSkillBtn");
+        var listEl = document.getElementById("mySkillsList");
+        var countEl = document.getElementById("mySkillsCount");
+
+        function openForm(data) {
+          editingId = data && data.id ? data.id : null;
+          fTitle.textContent = editingId ? "Editar skill" : "Nova skill";
+          fName.value = data ? data.name || "" : "";
+          fWhat.value = data ? data.what || "" : "";
+          fText.value = data ? data.text || "" : "";
+          fErr.hidden = true;
+          form.hidden = false; newBtn.hidden = true;
+          form.scrollIntoView({ behavior: "smooth", block: "start" });
+          window.setTimeout(function () { fName.focus({ preventScroll: true }); }, 250);
+        }
+        function closeForm() { form.hidden = true; newBtn.hidden = false; editingId = null; }
+
+        newBtn.addEventListener("click", function () { openForm(null); });
+        document.getElementById("skCancel").addEventListener("click", closeForm);
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = fName.value.trim(), what = fWhat.value.trim(), text = fText.value.trim();
+          if (!name || !text) {
+            fErr.textContent = !name ? "Dê um nome para a skill." : "Cole as instruções da skill.";
+            fErr.hidden = false; (!name ? fName : fText).focus(); return;
+          }
+          var now = Date.now();
+          if (editingId) {
+            skills.forEach(function (s) { if (s.id === editingId) { s.name = name; s.what = what; s.text = text; s.updated = now; } });
+            openId = editingId;
+          } else {
+            var s = { id: uid(), name: name, what: what, text: text, created: now, updated: now };
+            skills.unshift(s); openId = s.id;
+          }
+          if (!lsSave(KEY, skills)) { fErr.textContent = "Este navegador não deixou salvar. Confira se não está em janela anônima."; fErr.hidden = false; return; }
+          closeForm(); render();
+          var el = document.getElementById("ms-" + openId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        function render() {
+          countEl.textContent = skills.length === 0 ? "Nenhuma skill salva ainda" : (skills.length === 1 ? "1 skill salva" : skills.length + " skills salvas");
+          listEl.innerHTML = "";
+          if (!skills.length) {
+            listEl.innerHTML = '<div class="empty"><strong>Sua biblioteca está vazia.</strong><br />Toque em “+ Nova skill” para guardar a primeira, ou abra um dos 10 modelos da Biblioteca e toque em “Salvar nas Minhas Skills”.</div>';
+            return;
+          }
+          skills.forEach(function (s, idx) {
+            var el = document.createElement("div");
+            el.className = "lib-item" + (s.id === openId ? " open" : "");
+            el.id = "ms-" + s.id;
+            el.innerHTML =
+              '<button class="lib-head" type="button" aria-expanded="' + (s.id === openId) + '">' +
+                '<span class="lib-idx">' + (idx + 1) + ".</span>" +
+                '<span class="lib-name">' + escH(s.name) + "</span>" +
+                '<span class="chev" aria-hidden="true">▾</span>' +
+              "</button>" +
+              '<div class="lib-body">' +
+                (s.what ? '<p class="lib-uso"><strong>O que faz:</strong> ' + escH(s.what) + "</p>" : "") +
+                '<p class="lib-meta">' + (s.updated && s.updated !== s.created ? "Editada em " + fmtDate(s.updated) : "Criada em " + fmtDate(s.created)) + "</p>" +
+                '<pre class="lib-text"></pre>' +
+                '<div class="item-actions">' +
+                  '<button class="copy-btn" type="button" data-a="copy">Copiar instruções</button>' +
+                  '<button class="copy-btn" type="button" data-a="edit">Editar</button>' +
+                  '<button class="copy-btn danger" type="button" data-a="del">Excluir</button>' +
+                "</div>" +
+              "</div>";
+            el.querySelector(".lib-text").textContent = s.text;
+            var head = el.querySelector(".lib-head");
+            head.addEventListener("click", function () {
+              var o = el.classList.toggle("open");
+              head.setAttribute("aria-expanded", o ? "true" : "false");
+              openId = o ? s.id : null;
+            });
+            var cb = el.querySelector('[data-a="copy"]');
+            cb.addEventListener("click", function () { copyTo(s.text, cb, "Copiar instruções"); });
+            el.querySelector('[data-a="edit"]').addEventListener("click", function () { openForm(s); });
+            armDelete(el.querySelector('[data-a="del"]'), function () {
+              skills = skills.filter(function (x) { return x.id !== s.id; });
+              lsSave(KEY, skills); render();
+            });
+            listEl.appendChild(el);
+          });
+        }
+
+        window.MinhasSkills = {
+          openWithModel: function (name, what, text) { openForm({ name: name, what: what, text: text }); }
+        };
+        render();
+      })();
+
+      /* ================= TEMPO ECONOMIZADO ================= */
+      (function () {
+        var KEY = "operacao-claude-tempo-v1";
+        var WEEKS_PER_MONTH = 52 / 12; // 4,33
+        var FREQ = {
+          dia: { perWeek: 5, label: "por dia útil" },
+          semana: { perWeek: 1, label: "por semana" },
+          mes: { perWeek: 1 / WEEKS_PER_MONTH, label: "por mês" }
+        };
+        var tasks = lsLoad(KEY);
+        var editingId = null;
+
+        var form = document.getElementById("timeForm");
+        var fName = document.getElementById("tmName");
+        var fMin = document.getElementById("tmMin");
+        var fFreq = document.getElementById("tmFreq");
+        var fErr = document.getElementById("tmError");
+        var fTitle = document.getElementById("timeFormTitle");
+        var newBtn = document.getElementById("newTimeBtn");
+        var listEl = document.getElementById("timeList");
+        var countEl = document.getElementById("timeCount");
+
+        function weekMin(t) { return (Number(t.minutes) || 0) * (FREQ[t.freq] ? FREQ[t.freq].perWeek : 1); }
+        function fmtH(min) {
+          var h = min / 60;
+          var d = h >= 100 ? 0 : 1;
+          return h.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: d });
+        }
+        function fmtWeek(min) {
+          if (min < 60) return Math.round(min) + " min";
+          return fmtH(min) + " h";
+        }
+
+        function openForm(t) {
+          editingId = t ? t.id : null;
+          fTitle.textContent = editingId ? "Editar tarefa" : "Registrar tarefa";
+          fName.value = t ? t.name : "";
+          fMin.value = t ? t.minutes : "";
+          fFreq.value = t ? t.freq : "semana";
+          fErr.hidden = true;
+          form.hidden = false; newBtn.hidden = true;
+          form.scrollIntoView({ behavior: "smooth", block: "start" });
+          window.setTimeout(function () { fName.focus({ preventScroll: true }); }, 250);
+        }
+        function closeForm() { form.hidden = true; newBtn.hidden = false; editingId = null; }
+        newBtn.addEventListener("click", function () { openForm(null); });
+        document.getElementById("tmCancel").addEventListener("click", closeForm);
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = fName.value.trim();
+          var minutes = Math.round(Number(String(fMin.value).replace(",", ".")));
+          var freq = FREQ[fFreq.value] ? fFreq.value : "semana";
+          if (!name) { fErr.textContent = "Escreva qual tarefa o Claude faz por você."; fErr.hidden = false; fName.focus(); return; }
+          if (!minutes || minutes < 1) { fErr.textContent = "Informe quantos minutos você economiza."; fErr.hidden = false; fMin.focus(); return; }
+          if (minutes > 6000) { fErr.textContent = "Esse número parece alto demais. Confira os minutos."; fErr.hidden = false; fMin.focus(); return; }
+          if (editingId) {
+            tasks.forEach(function (t) { if (t.id === editingId) { t.name = name; t.minutes = minutes; t.freq = freq; } });
+          } else {
+            tasks.unshift({ id: uid(), name: name, minutes: minutes, freq: freq, created: Date.now() });
+          }
+          if (!lsSave(KEY, tasks)) { fErr.textContent = "Este navegador não deixou salvar. Confira se não está em janela anônima."; fErr.hidden = false; return; }
+          closeForm(); render();
+        });
+
+        function render() {
+          var totalWeek = 0;
+          tasks.forEach(function (t) { totalWeek += weekMin(t); });
+          document.getElementById("totWeek").textContent = fmtH(totalWeek);
+          document.getElementById("totMonth").textContent = fmtH(totalWeek * WEEKS_PER_MONTH);
+          document.getElementById("totYear").textContent = fmtH(totalWeek * 52);
+          countEl.textContent = tasks.length === 0 ? "Nenhuma tarefa registrada ainda" : (tasks.length === 1 ? "1 tarefa automatizada" : tasks.length + " tarefas automatizadas");
+
+          listEl.innerHTML = "";
+          if (!tasks.length) {
+            listEl.innerHTML = '<li class="empty"><strong>Nada registrado ainda.</strong><br />Exemplo: “Responder e-mails de clientes, 30 minutos por semana”. Cada tarefa que você passa para o Claude entra aqui e soma no total.</li>';
+            return;
+          }
+          tasks.forEach(function (t) {
+            var li = document.createElement("li");
+            li.className = "time-item";
+            li.innerHTML =
+              '<div class="ti-text"><div class="ti-name">' + escH(t.name) + "</div>" +
+              '<div class="ti-sub">' + t.minutes + " min " + (FREQ[t.freq] ? FREQ[t.freq].label : "") + "</div></div>" +
+              '<div class="ti-week">' + fmtWeek(weekMin(t)) + " <small>/semana</small></div>" +
+              '<div class="item-actions">' +
+                '<button class="copy-btn" type="button" data-a="edit">Editar</button>' +
+                '<button class="copy-btn danger" type="button" data-a="del">Excluir</button>' +
+              "</div>";
+            li.querySelector('[data-a="edit"]').addEventListener("click", function () { openForm(t); });
+            armDelete(li.querySelector('[data-a="del"]'), function () {
+              tasks = tasks.filter(function (x) { return x.id !== t.id; });
+              lsSave(KEY, tasks); render();
+            });
+            listEl.appendChild(li);
+          });
+        }
+        render();
+      })();
     </script>
     <script>
       // Meta Pixel: registra o clique no checkout (InitiateCheckout)
