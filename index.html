@@ -297,6 +297,7 @@
       /* ---------- Plans ---------- */
       .plans { display: grid; gap: 16px; }
       @media (min-width: 640px) { .plans { grid-template-columns: 1fr 1fr; } }
+      .plans.one { grid-template-columns: 1fr !important; max-width: 440px; margin: 0 auto; }
       .plan {
         position: relative; background: var(--surface);
         border: 1px solid var(--line); border-radius: 20px; padding: 26px 24px;
@@ -454,7 +455,7 @@
         <a href="#minhas-skills">Minhas Skills</a>
         <a href="#tempo">Tempo economizado</a>
         <a href="#novidade">Novidade do mês</a>
-        <a href="#planos">Planos</a>
+        <a href="#planos">Acesso vitalício</a>
       </nav>
 
       <section id="rota">
@@ -536,7 +537,7 @@
 
       <section id="biblioteca">
         <div class="sec-head"><span class="num">02</span><h2>Biblioteca</h2></div>
-        <p class="sec-sub">Material de consulta incluído na assinatura: copie, cole no Claude e adapte os trechos entre [colchetes] ao seu caso.</p>
+        <p class="sec-sub">Material de consulta incluído no seu acesso: copie, cole no Claude e adapte os trechos entre [colchetes] ao seu caso.</p>
         <h3 class="lib-group-title">10 prompts prontos</h3>
         <p class="lib-group-sub">Copiar e colar. Cada um resolve uma tarefa comum do dia a dia de trabalho.</p>
         <div id="promptList"></div>
@@ -632,46 +633,34 @@
 
       <section id="novidade">
         <div class="sec-head"><span class="num">05</span><h2>Novidade do mês</h2></div>
-        <p class="sec-sub">A assinatura inclui conteúdo novo todo mês: modelos, skills e fluxos novos entram na biblioteca.</p>
+        <p class="sec-sub">Seu acesso inclui as atualizações: modelos, skills e fluxos novos entram na biblioteca.</p>
         <div class="news-card">
           <p class="news-tag">Este mês</p>
           <h3>A plataforma está no ar: o Roadmap completo</h3>
-          <p>Os 6 passos do Método Roadmap Claude já estão disponíveis, com a biblioteca de prompts e os 10 modelos de skills inclusos na assinatura. Todo mês entram modelos, skills e fluxos novos — o próximo lote já está em produção.</p>
+          <p>Os 6 passos do Método Roadmap Claude já estão disponíveis, com a biblioteca de prompts e os 10 modelos de skills inclusos no seu acesso. Todo mês entram modelos, skills e fluxos novos — o próximo lote já está em produção.</p>
         </div>
       </section>
 
       <section id="planos">
-        <div class="sec-head"><span class="num">06</span><h2>Planos</h2></div>
-        <p class="sec-sub">Acesso completo à plataforma, à biblioteca e ao conteúdo novo de cada mês. Sem fidelidade: cancele quando quiser.</p>
-        <div class="plans">
-          <div class="plan">
-            <h3>Mensal</h3>
-            <div class="price"><span class="value">R$ 49,90</span><span class="per">/mês</span></div>
-            <p class="price-note">Cobrado mês a mês, sem compromisso.</p>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Os 6 passos do Método Roadmap Claude</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Biblioteca com 10 prompts e 10 modelos de skills</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Conteúdo novo todo mês</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Sem fidelidade — cancele quando quiser</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Garantia incondicional de 7 dias</li>
-            </ul>
-            <a class="btn ghost" href="https://pay.hotmart.com/E108814145P?off=i15n461z&amp;checkoutMode=10" target="_blank" rel="noopener">Assinar o Mensal</a>
-          </div>
+        <div class="sec-head"><span class="num">06</span><h2>Acesso vitalício</h2></div>
+        <p class="sec-sub">Pague uma vez e use para sempre: a plataforma, a biblioteca e as atualizações.</p>
+        <div class="plans one">
           <div class="plan popular">
-            <span class="pop-badge">Mais popular</span>
-            <h3>Trimestral</h3>
-            <div class="price"><span class="value">R$ 39,90</span><span class="per">/mês</span></div>
-            <p class="price-note">R$ 119,70 a cada 3 meses — você economiza R$ 30,00 por trimestre em relação ao mensal.</p>
+            <span class="pop-badge">Pagamento único</span>
+            <h3>Operação Claude completa</h3>
+            <div class="price"><span class="value">R$ 97</span><span class="per">à vista</span></div>
+            <p class="price-note">ou 12x de R$ 10,03 no cartão (parcelado com acréscimo)</p>
             <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Tudo do plano Mensal</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Menor preço por mês: R$ 39,90</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Sem fidelidade — cancele quando quiser</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Acesso vitalício aos 6 passos do Método Roadmap Claude</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Biblioteca com 10 prompts e 10 modelos de skills</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Atualizações incluídas</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Pagamento único, sem mensalidade</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Garantia incondicional de 7 dias</li>
             </ul>
-            <a class="btn" href="https://pay.hotmart.com/E108814145P?off=lad3yweb&amp;checkoutMode=10" target="_blank" rel="noopener">Assinar o Trimestral</a>
+            <a class="btn" href="https://pay.hotmart.com/D108892589O?checkoutMode=10" target="_blank" rel="noopener">Quero o acesso vitalício</a>
           </div>
         </div>
-        <p class="plans-note">Pagamento processado pela Hotmart: cartão, Pix ou boleto. A garantia de 7 dias vale para os dois planos.</p>
+        <p class="plans-note">Pagamento processado pela Hotmart: cartão ou Pix. Garantia incondicional de 7 dias.</p>
       </section>
 
       <footer>
